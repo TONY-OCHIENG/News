@@ -5,17 +5,17 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: "#15803d" }}>
       <Tabs.Screen
-        name="Home"
+        name="home"
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
-        name="search"
+        name="discover"
         options={{
-          title: "Search",
-          tabBarIcon: ({ color, size }) => <Ionicons name="search" color={color as string} size={size} />,
+          title: "discover",
+          tabBarIcon: ({ color, size }) => <Ionicons name="compass" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
@@ -24,6 +24,13 @@ export default function TabsLayout() {
           title: "Saved",
           tabBarIcon: ({ color, size }) => <Ionicons name="bookmark" color={color as string} size={size} />,
         }}
+      />
+      <Tabs.Screen
+      name="search"
+      options={{
+        title: "Search",
+        tabBarIcon: ({ color, size }) => <Ionicons name="search" color={color as string} size={size} />,
+      }}
       />
     </Tabs>
   );
