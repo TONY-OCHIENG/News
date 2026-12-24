@@ -2,6 +2,7 @@ import { ImageBackground } from "expo-image";
 import { Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient} from 'expo-linear-gradient'
+import { router } from "expo-router";
 export default function Index() {
   return (
     <ImageBackground
@@ -25,7 +26,9 @@ export default function Index() {
           <Text className="mt-3 text-center text-white">
             Discover the latest news with our{"\n"}seamless onboarding experience
           </Text>
-          <TouchableOpacity className="mt-6 w-full items-center rounded-full bg-green-700 p-4">
+          <TouchableOpacity 
+          onPress={() => router.navigate("/home")}
+          className="mt-6 w-full items-center rounded-full bg-green-700 p-4">
             <Text className="text-2xl font-extrabold text-white">Get started</Text>
           </TouchableOpacity>
         </View>
