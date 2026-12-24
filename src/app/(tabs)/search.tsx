@@ -1,6 +1,6 @@
 import { SafeAreaView } from "react-native-safe-area-context"
 
-export const searchScreen = () => {
+export default function searchScreen(){
     return (
         <SafeAreaView className="flex-1"></SafeAreaView>
     )
