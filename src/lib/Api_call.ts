@@ -7,7 +7,7 @@ const recommendedNews = `${apiURL}/top-headlines?country=us&category=business&ap
 const discoverNews = (discover: string) => `${apiURL}/top-headlines?country=us&category=${discover}&apiKey=${api}`
 const searchNews = (query: string) => `${apiURL}/top-headlines?q=${query}&apiKey=${api}`
 
-const newsAPICall = async (endpoints: string, params: string) => {
+const newsAPICall = async (endpoints: string, params: Record<string, string | number> = {}) => {
     const options = {
         method: "GET",
         url: endpoints,
@@ -21,4 +21,8 @@ const newsAPICall = async (endpoints: string, params: string) => {
         console.log(error)
         return []        
     }
+}
+
+export const fetchBreakingNews = async () => {
+    return await newsAPICall(breakingNews)
 }
