@@ -1,7 +1,21 @@
 import { Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { useColorScheme } from "nativewind";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchBreakingNews } from "@/lib/Api_call";
 export default function HomeScreen() {
+  const [colorScheme, toggleColorScheme] = useColorScheme()
+  const {
+    data,
+    isLoading: isBreakingNewsLoading,
+    error,
+  } = useQuery({
+    queryKey: ['breakingNews'],
+    queryFn: fetchBreakingNews,
+  })
+
+ const breakingNews = data?.articles ?? []
   return (
     <SafeAreaView className="flex-1  px-4">
       <Text className="text-2xl font-bold text-white">Hello</Text>
