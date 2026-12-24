@@ -3,7 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   return (
-    <SafeAreaView className="flex-1 bg-black px-4">
+    <SafeAreaView className="flex-1  px-4">
       <Text className="text-2xl font-bold text-white">Hello</Text>
     </SafeAreaView>
   );
