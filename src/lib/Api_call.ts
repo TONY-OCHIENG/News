@@ -26,3 +26,16 @@ const newsAPICall = async (endpoints: string, params: Record<string, string | nu
 export const fetchBreakingNews = async () => {
     return await newsAPICall(breakingNews)
 }
+
+export const fetchRecommendedNews = async () => {
+    return await newsAPICall(recommendedNews)
+}
+
+export const fetchDiscoverNews = async (discover: string) => {
+    return await discoverNews(discover)
+}
+
+export const fetchSearchNews = async (query: string) => {
+    const endpoints = searchNews(query)
+    return await newsAPICall(endpoints)
+}
