@@ -1,8 +1,10 @@
+import { LinearGradient } from "expo-linear-gradient";
 import { Image, Text, TouchableWithoutFeedback, View } from "react-native";
 
 export type Article = {
   url: string;
   title: string;
+  author:string,
   urlToImage: string | null;
 };
 
@@ -20,10 +22,20 @@ export default function BreakingNewsCard({ item, handleClick }: BreakingNewsCard
           className="h-full w-full"
           resizeMode="cover"
         />
-        <View className="absolute bottom-0 left-0 right-0 bg-black/50 p-3">
+        <LinearGradient
+                colors={["transparent", "rgba(0,0,0,0.9)"]}
+                style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "70%" }}
+         />
+        <View className="absolute bottom-0 left-0  p-3">
+      
           <Text className="font-bold text-white" numberOfLines={2}>
             {item.title}
           </Text>
+          {item.author ? (
+            <Text className="mt-2 text-sm text-white" numberOfLines={1}>
+                {item.author}
+            </Text>
+            ) : null}
         </View>
       </View>
     </TouchableWithoutFeedback>

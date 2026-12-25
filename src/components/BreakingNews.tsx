@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Text, useWindowDimensions, View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { Carousel, type CarouselRef } from "react-native-reanimated-carousel";
 import BreakingNewsCard, { Article } from "./BreakingNewsCard";
 import { useEffect, useRef, useState } from "react";
@@ -20,7 +20,7 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
     const timer = setTimeout(() => {
         const next = (index + 1) % data.length; // after the last card, this is 0
         carouselRef.current?.scrollTo({ index: next, animated: true });
-    }, 3000);
+    }, 4000);
 
     return () => clearTimeout(timer);
     }, [index, data.length]);
@@ -37,7 +37,6 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
         loop={false}
         data={data}
         autoplay
-        autoplayInterval={4000}
         style={{ width, height: 208 }}
         renderItem={({ item }) => (
           <View className="flex-1 px-4">
