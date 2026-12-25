@@ -1,4 +1,4 @@
-import { StatusBar, Text, View } from "react-native";
+import { ScrollView, StatusBar, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
 import { useQuery } from "@tanstack/react-query";
@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Loading from "@/components/Loading";
 import MiniHeader from "@/components/MiniHeader";
 import BreakingNews from "@/components/BreakingNews";
+import NewsSection from "@/components/NewsSection";
 
 export default function HomeScreen() {
   const { colorScheme, toggleColorScheme } = useColorScheme()
@@ -31,7 +32,7 @@ export default function HomeScreen() {
   const recommendedNews = recommendedData?.articles ?? []
    
   return (
-    <SafeAreaView className="flex-1 ">
+    <SafeAreaView className="flex-1">
       <StatusBar barStyle={colorScheme == "dark" ? "light-content" : "dark-content"}/>
       <Header/>
 
@@ -45,6 +46,23 @@ export default function HomeScreen() {
           </View>
         )
       }
+      <View>
+        
+        <MiniHeader label="Recommended News"/>
+           <ScrollView
+            contentContainerStyle={{
+              paddingBottom:(10),
+            }}
+            >
+              {
+                isRecommendedNewsLoading ? (
+                  <Loading/>
+                ) : (
+                  <NewsSection label="Recommended" data={recommendedNews}/>
+                )
+              }
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
