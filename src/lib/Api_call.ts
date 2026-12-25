@@ -1,11 +1,19 @@
-const api = process.env.EXPO_PUBLIC_API_URL
 import axios from 'axios'
 
+const apiKey = process.env.EXPO_PUBLIC_API_KEY
+
 const apiURL = "https://newsapi.org/v2"
-const breakingNews = ` ${apiURL}/top-headlines/sources?country=usapiKey=${api}`
-const recommendedNews = `${apiURL}/top-headlines?country=us&category=business&apiKey=${api}`
-const discoverNews = (discover: string) => `${apiURL}/top-headlines?country=us&category=${discover}&apiKey=${api}`
-const searchNews = (query: string) => `${apiURL}/top-headlines?q=${query}&apiKey=${api}`
+const breakingNews = `${apiURL}/top-headlines?country=us&apiKey=${apiKey}`
+const recommendedNews = `${apiURL}/top-headlines?country=us&category=business&apiKey=${apiKey}`
+const discoverNews = (discover: string) => `${apiURL}/top-headlines?country=us&category=${encodeURIComponent(discover)}&apiKey=${apiKey}`
+const searchNews = (query: string) => `${apiURL}/top-headlines?q=${encodeURIComponent(query)}&apiKey=${apiKey}`
+
+type NewsResponse = {
+  status: string
+  totalResults: number
+  articles: any[] // replace with an Article type
+}
+
 
 const newsAPICall = async (endpoints: string, params: Record<string, string | number> = {}) => {
     const options = {

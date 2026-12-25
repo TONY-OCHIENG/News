@@ -20,10 +20,10 @@ export default function Index() {
         }}
         />
         <View className="mb-3 w-full items-center px-4">
-          <Text className="text-center text-5xl font-bold text-white">
+          <Text className="text-center text-5xl font-bold text-white font-serif">
             Stay informed{"\n"}from day one
           </Text>
-          <Text className="mt-3 text-center text-white">
+          <Text className="mt-3 text-center text-white font-serif">
             Discover the latest news with our{"\n"}seamless onboarding experience
           </Text>
           <TouchableOpacity 
