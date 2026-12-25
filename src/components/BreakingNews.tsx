@@ -32,6 +32,9 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
   return (
     <View>
       <Carousel
+       ref={carouselRef}
+        onSnapToItem={setIndex}
+        loop={false}
         data={data}
         autoplay
         autoplayInterval={4000}
