@@ -79,7 +79,7 @@ export default function NewsSection({ data }: NewsProps) {
           <Ionicons
             name={isSaved ? "bookmark" : "bookmark-outline"}
             size={22}
-            color={isSaved ? "#2563eb" : "#6b7280"}
+            color={isSaved ? "#16a34a" : "#6b7280"}
           />
         </Pressable>
       </Pressable>
