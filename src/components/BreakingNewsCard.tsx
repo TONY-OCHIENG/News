@@ -6,6 +6,7 @@ export type Article = {
   title: string;
   author:string,
   urlToImage: string | null;
+  publishedAt: string
 };
 
 type BreakingNewsCardProps = {

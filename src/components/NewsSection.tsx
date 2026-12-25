@@ -47,6 +47,7 @@ export default function NewsSection({ label, data }: NewsProps) {
         scrollEnabled={false}
         keyExtractor={(item) => item.url}
         renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );
