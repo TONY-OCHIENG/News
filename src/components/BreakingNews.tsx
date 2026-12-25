@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { Text, useWindowDimensions, View } from "react-native";
-import { Carousel } from "react-native-reanimated-carousel";
+import { Carousel, type CarouselRef } from "react-native-reanimated-carousel";
 import BreakingNewsCard, { Article } from "./BreakingNewsCard";
+import { useEffect, useRef, useState } from "react";
 
 type BreakingNewsProps = {
   data: Article[];
@@ -10,9 +11,19 @@ type BreakingNewsProps = {
 
 export default function BreakingNews({ data, label }: BreakingNewsProps) {
   const { width } = useWindowDimensions();
-  const SIDE_PADDING = 24;
-  const GAP = 12; // space between cards
-  const offset = width * 0.15 + SIDE_PADDING * 1.7 - GAP;
+    const carouselRef = useRef<CarouselRef>(null);
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+    if (data.length < 2) return;
+
+    const timer = setTimeout(() => {
+        const next = (index + 1) % data.length; // after the last card, this is 0
+        carouselRef.current?.scrollTo({ index: next, animated: true });
+    }, 3000);
+
+    return () => clearTimeout(timer);
+    }, [index, data.length]);
 
   const handleClick = (article: Article) => {
     router.navigate({ pathname: "/newsDetails", params: { url: article.url } });
@@ -20,12 +31,11 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
 
   return (
     <View>
-      <Text className="mb-3 px-4 text-xl font-bold">{label}</Text>
       <Carousel
         data={data}
+        autoplay
+        autoplayInterval={4000}
         style={{ width, height: 208 }}
-        loop
-        layout={{ type: "parallax", offset, scale: 0.9, adjacentScale: 0.8 }}
         renderItem={({ item }) => (
           <View className="flex-1 px-4">
             <BreakingNewsCard item={item} handleClick={handleClick} />
