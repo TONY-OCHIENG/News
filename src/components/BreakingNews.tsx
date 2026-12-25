@@ -1,41 +1,32 @@
 import { router } from "expo-router";
-import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import { Carousel } from "react-native-reanimated-carousel";
-
-type NewsItem = {
-  id: string;
-  title: string;
-};
+import BreakingNewsCard, { Article } from "./BreakingNewsCard";
 
 type BreakingNewsProps = {
-  data: NewsItem[];
+  data: Article[];
   label: string;
 };
 
 export default function BreakingNews({ data, label }: BreakingNewsProps) {
-  const handleClick = (id: string) => {
-    router.navigate({ pathname: "/newsDetails", params: { id } });
+  const { width } = useWindowDimensions();
+
+  const handleClick = (article: Article) => {
+    router.navigate({ pathname: "/newsDetails", params: { url: article.url } });
   };
 
-  const { width } = useWindowDimensions()
-
   return (
-
     <View>
-        <Carousel
-            data={data}
-            style={{ width, height: 200 }}
-            renderItem={({ item }) => (
-                <Pressable
-                style={{ flex: 1, justifyContent: "center", padding: 16 }}
-                onPress={() =>
-                    router.navigate({ pathname: "/newsDetails", params: { id: item.id } })
-                }
-                >
-                <Text>{item.title}</Text>
-                </Pressable>
-            )}
-        />                    
+      <Text className="mb-3 px-4 text-xl font-bold">{label}</Text>
+      <Carousel
+        data={data}
+        style={{ width, height: 208 }}
+        renderItem={({ item }) => (
+          <View className="flex-1 px-4">
+            <BreakingNewsCard item={item} handleClick={handleClick} />
+          </View>
+        )}
+      />
     </View>
   );
 }
