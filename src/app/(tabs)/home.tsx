@@ -1,9 +1,11 @@
-import { StatusBar, Text } from "react-native";
+import { StatusBar, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColorScheme } from "nativewind";
 import { useQuery } from "@tanstack/react-query";
 import { fetchBreakingNews, fetchRecommendedNews } from "@/lib/Api_call";
 import Header from "@/components/Header";
+import Loading from "@/components/Loading";
+import MiniHeader from "@/components/MiniHeader";
 
 export default function HomeScreen() {
   const { colorScheme, toggleColorScheme } = useColorScheme()
@@ -31,6 +33,16 @@ export default function HomeScreen() {
     <SafeAreaView className="flex-1  px-4">
       <StatusBar barStyle={colorScheme == "dark" ? "light-content" : "dark-content"}/>
       <Header/>
+
+      {
+        isBreakingNewsLoading ? (
+          <Loading/>
+        ) : (
+          <View>
+            <MiniHeader label="Breaking news"/>
+          </View>
+        )
+      }
     </SafeAreaView>
   );
 }
