@@ -7,6 +7,13 @@ type NewsProps = {
   label: string;
 };
 
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
 export default function NewsSection({ label, data }: NewsProps) {
   const renderItem: ListRenderItem<Article> = ({ item }) => (
     <Pressable
@@ -28,18 +35,18 @@ export default function NewsSection({ label, data }: NewsProps) {
             {item.author}
           </Text>
         ) : null}
+        <Text className="text-xs text-gray-500">{formatDate(item.publishedAt)}</Text>
       </View>
     </Pressable>
   );
 
   return (
-    <View className="bg-white dark:bg-neutral-900 py-2">
+    <View className="bg-white dark:bg-neutral-900">
       <FlatList
         data={data}
         scrollEnabled={false}
         keyExtractor={(item) => item.url}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
       />
     </View>
   );
