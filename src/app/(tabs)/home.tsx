@@ -53,6 +53,7 @@ export default function HomeScreen() {
             contentContainerStyle={{
               paddingBottom:(10),
             }}
+            showsVerticalScrollIndicator={false}
             >
               {
                 isRecommendedNewsLoading ? (
