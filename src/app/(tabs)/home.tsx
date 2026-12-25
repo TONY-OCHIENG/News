@@ -31,7 +31,7 @@ export default function HomeScreen() {
   const recommendedNews = recommendedData?.articles ?? []
    
   return (
-    <SafeAreaView className="flex-1  px-4">
+    <SafeAreaView className="flex-1 ">
       <StatusBar barStyle={colorScheme == "dark" ? "light-content" : "dark-content"}/>
       <Header/>
 

@@ -10,6 +10,9 @@ type BreakingNewsProps = {
 
 export default function BreakingNews({ data, label }: BreakingNewsProps) {
   const { width } = useWindowDimensions();
+  const SIDE_PADDING = 24;
+  const GAP = 12; // space between cards
+  const offset = width * 0.15 + SIDE_PADDING * 1.7 - GAP;
 
   const handleClick = (article: Article) => {
     router.navigate({ pathname: "/newsDetails", params: { url: article.url } });
@@ -21,6 +24,8 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
       <Carousel
         data={data}
         style={{ width, height: 208 }}
+        loop
+        layout={{ type: "parallax", offset, scale: 0.9, adjacentScale: 0.8 }}
         renderItem={({ item }) => (
           <View className="flex-1 px-4">
             <BreakingNewsCard item={item} handleClick={handleClick} />
