@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { FlatList, Image, ListRenderItem, Pressable, Text, View } from "react-native";
 import { Article } from "./BreakingNewsCard";
@@ -37,12 +38,16 @@ export default function NewsSection({ label, data }: NewsProps) {
         ) : null}
         <Text className="text-xs text-gray-500">{formatDate(item.publishedAt)}</Text>
       </View>
+      <View className="self-center p-2">
+        <Ionicons name="bookmark-outline" size={22} color="#6b7280" />
+      </View>
     </Pressable>
   );
 
   return (
-    <View className="bg-white dark:bg-neutral-900">
+    <View className="dark:bg-neutral-900">
       <FlatList
+        nestedScrollEnabled
         data={data}
         scrollEnabled={false}
         keyExtractor={(item) => item.url}
