@@ -14,21 +14,17 @@ type NewsResponse = {
   articles: any[] // replace with an Article type
 }
 
-
-const newsAPICall = async (endpoints: string, params: Record<string, string | number> = {}) => {
-    const options = {
-        method: "GET",
-        url: endpoints,
-        params: params ? params : {}
-    }
-
-    try {
-        const response = await axios.request(options)
-        return response.data
-    } catch (error) {
-        console.log(error)
-        return []        
-    }
+const newsAPICall = async (
+  endpoint: string,
+  params: Record<string, string | number> = {}
+): Promise<NewsResponse> => {
+  try {
+    const { data } = await axios.get<NewsResponse>(endpoint, { params })
+    return data
+  } catch (error) {
+    console.log(axios.isAxiosError(error) ? error.response?.data ?? error.message : error)
+    throw error
+  }
 }
 
 export const fetchBreakingNews = async () => {
