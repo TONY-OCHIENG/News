@@ -41,7 +41,7 @@ export default function HomeScreen() {
         ) : (
           <View>
             <MiniHeader label="Breaking news"/>
-            <BreakingNews label={"breaking news"} data={breakingNews}/>
+            <BreakingNews label={"Breaking news"} data={breakingNews}/>
           </View>
         )
       }
