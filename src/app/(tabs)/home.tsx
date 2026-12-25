@@ -6,6 +6,7 @@ import { fetchBreakingNews, fetchRecommendedNews } from "@/lib/Api_call";
 import Header from "@/components/Header";
 import Loading from "@/components/Loading";
 import MiniHeader from "@/components/MiniHeader";
+import BreakingNews from "@/components/BreakingNews";
 
 export default function HomeScreen() {
   const { colorScheme, toggleColorScheme } = useColorScheme()
@@ -40,6 +41,7 @@ export default function HomeScreen() {
         ) : (
           <View>
             <MiniHeader label="Breaking news"/>
+            <BreakingNews label={"breaking news"} data={breakingNews}/>
           </View>
         )
       }

@@ -35,7 +35,7 @@ export default function BreakingNews({ data, label }: BreakingNewsProps) {
                 <Text>{item.title}</Text>
                 </Pressable>
             )}
-            />                    
+        />                    
     </View>
   );
 }
