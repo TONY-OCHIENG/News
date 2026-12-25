@@ -9,7 +9,7 @@ export default function Header(){
     return (
         <View className="flex flex-row justify-between items-center px-4 mt-4">
             <View>
-                <Text className="uppercase text-green-800 dark:text-white">Stack news</Text>
+                <Text className="uppercase text-green-800 dark:text-white text-xl font-extrabold">Stack news</Text>
             </View>
             <View className="flex items-center space-x-4 flex-row">
                 <Switch value={colorScheme == "dark"} onChange={toggleColorScheme}/>
