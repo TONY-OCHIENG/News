@@ -1,5 +1,6 @@
 import CategoryCard from "@/components/CategoryCard"
 import Loading from "@/components/Loading"
+import MiniHeader from "@/components/MiniHeader"
 import NewsSection from "@/components/NewsSection"
 import { fetchDiscoverNews } from "@/lib/Api_call"
 import { categories } from "@/lib/category"
@@ -8,7 +9,7 @@ import { useQuery } from "@tanstack/react-query"
 import { router } from "expo-router"
 import { useColorScheme } from "nativewind"
 import { useEffect, useState } from "react"
-import { StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Discover (){
@@ -56,13 +57,21 @@ export default function Discover (){
                     />
                 </View>
                 {/* Discover section */}
-                {
-                    isDiscoverNewsLoading ? (
-                        <Loading/>
-                    ) : (
-                        <NewsSection label="Discover" data={discoverNews}/>
-                    )
-                }
+                <MiniHeader label="Recommended News"/>
+                    <ScrollView
+                        contentContainerStyle={{
+                        paddingBottom:(10),
+                        }}
+                        showsVerticalScrollIndicator={false}
+                        >
+                        {
+                            isDiscoverNewsLoading ? (
+                            <Loading/>
+                            ) : (
+                            <NewsSection label="Recommended" data={discoverNews}/>
+                            )
+                        }
+                    </ScrollView>
             </View>
         </SafeAreaView>
     )
