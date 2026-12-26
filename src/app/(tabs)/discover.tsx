@@ -57,8 +57,9 @@ export default function Discover (){
                     />
                 </View>
                 {/* Discover section */}
-                <MiniHeader label="Recommended News"/>
-                    <ScrollView
+                <View>
+                <MiniHeader label="Discover News"/>
+                <ScrollView className="pt-2 "
                         contentContainerStyle={{
                         paddingBottom:(10),
                         }}
@@ -66,12 +67,13 @@ export default function Discover (){
                         >
                         {
                             isDiscoverNewsLoading ? (
-                            <Loading/>
+                             <Loading/>
                             ) : (
-                            <NewsSection label="Recommended" data={discoverNews}/>
+                              <NewsSection label="Recommended" data={discoverNews}/>
                             )
                         }
                     </ScrollView>
+                </View>
             </View>
         </SafeAreaView>
     )
