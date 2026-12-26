@@ -9,13 +9,12 @@ import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Discover (){
     const { colorScheme, toggleColorScheme } = useColorScheme()
-    const [activeCategory, setActiveCategory] = useState<string>("Business")
+    const [activeCategory, setActiveCategory] = useState<number>(1); // 1 = Business
     const [discoverNews, setDiscoverNews] = useState([])
-
-    const handleCategoryChange = (categories: string) => {
-        setActiveCategory(categories)
-        setDiscoverNews([])
-    }
+  const handleCategoryChange = (id: number) => {
+    setActiveCategory(id);
+    setDiscoverNews([])
+  };
 
     return (
         <SafeAreaView className="pt-8 flex-1 bg-white dark:bg-neutral-900">

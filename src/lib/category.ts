@@ -8,3 +8,5 @@ export const categories =  [
   { id: 6, title: "Sports"},
   { id: 7, title: "Technology"},
 ] 
+
+export type CategoryItem = (typeof categories)[number];
