@@ -1,5 +1,9 @@
+export interface CategoryItem{
+    id: number,
+    title: string
+}
 
-export const categories =  [
+export const categories: CategoryItem[] =  [
   { id: 1, title: "Business"},
   { id: 2, title: "Entertainment" },
   { id: 3, title: "General"},
@@ -9,4 +13,3 @@ export const categories =  [
   { id: 7, title: "Technology"},
 ] 
 
-export type CategoryItem = (typeof categories)[number];

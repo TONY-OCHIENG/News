@@ -2,8 +2,8 @@ import { Pressable, ScrollView, Text } from "react-native";
 import { CategoryItem } from "@/lib/category";
 
 type CategoryCardProps = {
-  category: CategoryItem[];
-  activeCategory: number;
+  category: ;
+  activeCategory: string;
   handleCategoryChange: (id: number) => void;
 };
 

@@ -1,20 +1,33 @@
 import CategoryCard from "@/components/CategoryCard"
+import { fetchDiscoverNews } from "@/lib/Api_call"
 import { categories } from "@/lib/category"
 import { Ionicons } from "@expo/vector-icons"
+import { useQuery } from "@tanstack/react-query"
 import { router } from "expo-router"
 import { useColorScheme } from "nativewind"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Discover (){
     const { colorScheme, toggleColorScheme } = useColorScheme()
-    const [activeCategory, setActiveCategory] = useState<number>(1); // 1 = Business
+    const [activeCategory, setActiveCategory] = useState<string>("Business"); // 1 = Business
     const [discoverNews, setDiscoverNews] = useState([])
-  const handleCategoryChange = (id: number) => {
-    setActiveCategory(id);
-    setDiscoverNews([])
-  };
+
+    //Tanstack query for fetching news
+    const { isLoading: isDiscoverNewsLoading } = useQuery({
+        queryKey: ["discoverNews",activeCategory],
+        queryFn: fetchDiscoverNews(activeCategory)
+    })
+   
+    useEffect(() => {
+
+    },[activeCategory])
+
+    const handleCategoryChange = (category: string) => {
+        setActiveCategory(category);
+        setDiscoverNews([])
+    };
 
     return (
         <SafeAreaView className="pt-8 flex-1 bg-white dark:bg-neutral-900">
