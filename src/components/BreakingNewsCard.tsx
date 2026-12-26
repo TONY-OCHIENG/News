@@ -1,12 +1,13 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Image, Text, TouchableWithoutFeedback, View } from "react-native";
 
+
 export type Article = {
   url: string;
   title: string;
-  author:string,
+  author: string | null;
   urlToImage: string | null;
-  publishedAt: string
+  publishedAt: string;
 };
 
 type BreakingNewsCardProps = {
