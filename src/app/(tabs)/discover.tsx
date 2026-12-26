@@ -12,13 +12,14 @@ import { SafeAreaView } from "react-native-safe-area-context"
 export default function Discover (){
     const { colorScheme, toggleColorScheme } = useColorScheme()
     const [activeCategory, setActiveCategory] = useState<string>("Business"); // 1 = Business
-    const [discoverNews, setDiscoverNews] = useState([])
 
     //Tanstack query for fetching news
-    const { isLoading: isDiscoverNewsLoading } = useQuery({
+    const { data,isLoading: isDiscoverNewsLoading, error } = useQuery({
         queryKey: ["discoverNews",activeCategory],
-        queryFn: fetchDiscoverNews(activeCategory)
+        queryFn: () => fetchDiscoverNews(activeCategory)
     })
+
+    const discoverNews = data
    
     useEffect(() => {
 
@@ -26,7 +27,6 @@ export default function Discover (){
 
     const handleCategoryChange = (category: string) => {
         setActiveCategory(category);
-        setDiscoverNews([])
     };
 
     return (

@@ -4,7 +4,7 @@ import { CategoryItem } from "@/lib/category";
 type CategoryCardProps = {
   category: CategoryItem[];
   activeCategory: string;
-  handleCategoryChange: (id: string) => void;
+  handleCategoryChange: (title: string) => void;
 };
 
 export default function CategoryCard({
@@ -16,7 +16,7 @@ export default function CategoryCard({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
+      contentContainerStyle={{ gap: 8 }}
     >
       {category.map((item) => {
         const isActive = item.title === activeCategory;
