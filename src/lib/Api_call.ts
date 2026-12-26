@@ -36,7 +36,8 @@ export const fetchRecommendedNews = async () => {
 }
 
 export const fetchDiscoverNews = async (discover: string) => {
-    return await discoverNews(discover)
+    const endpoint = discoverNews(discover)
+    return await newsAPICall(endpoint)
 }
 
 export const fetchSearchNews = async (query: string) => {

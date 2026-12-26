@@ -19,7 +19,7 @@ export default function Discover (){
         queryFn: () => fetchDiscoverNews(activeCategory)
     })
 
-    const discoverNews = data
+    const discoverNews = data?.articles ?? [];
    
     useEffect(() => {
 
