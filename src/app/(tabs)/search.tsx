@@ -10,7 +10,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function SearchScreen() {
   const [text, setText] = useState("");
   const [query, setQuery] = useState("");
-  const [loading, setLoading] = useState<boolean>(false);
 
   // wait until typing pauses before searching
   useEffect(() => {
@@ -27,8 +26,8 @@ export default function SearchScreen() {
   const results = data?.articles ?? [];
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-neutral-900">
-      <View className="mx-4 flex-row items-center rounded-full bg-neutral-100 px-4">
+    <SafeAreaView className="px-4 flex-1 bg-white dark:bg-neutral-900">
+      <View className="p-2 flex-row items-center rounded-md  bg-neutral-100 px-4">
         <Ionicons name="search" size={20} color="gray" />
         <TextInput
           value={text}
@@ -46,7 +45,12 @@ export default function SearchScreen() {
         )}
       </View>
 
-      <ScrollView
+      <Text className="text-xl font-extrabold mt-4 text-neutral-700 dark:text-neutral-100">
+        {text.length} news for {query}
+      </Text>
+
+    <View className="pb-5">
+    <ScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -62,6 +66,7 @@ export default function SearchScreen() {
           <NewsSection label="" data={results} />
         )}
       </ScrollView>
+    </View>
     </SafeAreaView>
   );
 }
