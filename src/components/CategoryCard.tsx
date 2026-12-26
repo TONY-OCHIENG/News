@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Pressable, ScrollView, Text } from "react-native";
+import { Pressable, ScrollView, Text, TouchableOpacity } from "react-native";
 import { CategoryItem } from "@/lib/category";
 
 type CategoryCardProps = {
@@ -41,7 +41,7 @@ export default function CategoryCard({
         const isActive = item.title === activeCategory;
 
         return (
-          <Pressable
+          <TouchableOpacity
             key={item.id}
             onPress={() => handlePress(item)}
             onLayout={(e) => {
@@ -53,7 +53,7 @@ export default function CategoryCard({
             <Text className={isActive ? "font-bold text-white" : "text-neutral-700"}>
               {item.title}
             </Text>
-          </Pressable>
+          </TouchableOpacity>
         );
       })}
     </ScrollView>
