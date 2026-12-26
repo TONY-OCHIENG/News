@@ -1,11 +1,22 @@
+import CategoryCard from "@/components/CategoryCard"
+import { categories } from "@/lib/category"
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useColorScheme } from "nativewind"
+import { useState } from "react"
 import { StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Discover (){
     const { colorScheme, toggleColorScheme } = useColorScheme()
+    const [activeCategory, setActiveCategory] = useState<string>("Business")
+    const [discoverNews, setDiscoverNews] = useState([])
+
+    const handleCategoryChange = (categories: string) => {
+        setActiveCategory(categories)
+        setDiscoverNews([])
+    }
+
     return (
         <SafeAreaView className="pt-8 flex-1 bg-white dark:bg-neutral-900">
             <StatusBar barStyle={colorScheme == "dark" ? "light-content" : "dark-content" }/>
@@ -26,6 +37,14 @@ export default function Discover (){
                   placeholderTextColor={"gray"}
                   className="flex-1 pl-2 font-medium text-black "
                   />
+                </View>
+                {/* Category card */}
+                <View className="flex-row">
+                    <CategoryCard 
+                    category = {categories}
+                    activeCategory = {activeCategory}
+                    handleCategoryChange = {handleCategoryChange}
+                    />
                 </View>
             </View>
         </SafeAreaView>
