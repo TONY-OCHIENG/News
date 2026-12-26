@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useColorScheme } from "nativewind"
-import { StatusBar, Text, TouchableOpacity, View } from "react-native"
+import { StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Discover (){
@@ -16,10 +16,16 @@ export default function Discover (){
                     <Text className="text-neutral-900 dark:text-neutral-100">News from all over the world</Text>
                 </View>
                 {/* Search */}
-                <View className="px-4 mb-8 flex-row p-2 py-3 justify-between items-center bg-neutral-100 rounded-full">
-                  <TouchableOpacity className="pl-2" onPress={() => router.navigate("/search")}>
+                <View className="px-4 mb-8 flex-row  py-2 justify-between items-center bg-neutral-100 rounded-full">
+                  <TouchableOpacity className="pl-2">
                     <Ionicons name="search" size={20} color={"gray"}/>
                   </TouchableOpacity>
+                  <TextInput
+                  onPress={() => router.navigate("/search")}
+                  placeholder="Search for news"
+                  placeholderTextColor={"gray"}
+                  className="flex-1 pl-2 font-medium text-black "
+                  />
                 </View>
             </View>
         </SafeAreaView>
