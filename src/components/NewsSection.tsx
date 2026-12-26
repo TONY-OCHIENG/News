@@ -28,19 +28,17 @@ export default function NewsSection({ data }: NewsProps) {
       })
       .catch((error) => console.error("Could not load bookmarks", error));
   }, []);
-
+  
   const toggleBookmarkSave = async (item: Article) => {
     try {
-      const saved = await AsyncStorage.getItem("savedArticles");
-      const articles: Article[] = saved ? JSON.parse(saved) : [];
-      const isBookmarked = articles.some((a) => a.url === item.url);
-
-      const updated = isBookmarked
-        ? articles.filter((a) => a.url !== item.url)
-        : [item, ...articles];
-
-      await AsyncStorage.setItem("savedArticles", JSON.stringify(updated));
-      setSavedUrls(updated.map((a) => a.url));
+        const saved = await AsyncStorage.getItem("savedArticles");
+        const articles: Article[] = saved ? JSON.parse(saved) : [];
+        const isBookmarked = articles.some((a) => a.url === item.url);
+        const updated = isBookmarked
+            ? articles.filter((a) => a.url !== item.url)
+            : [item, ...articles];
+        await AsyncStorage.setItem("savedArticles", JSON.stringify(updated));
+        setSavedUrls(updated.map((a) => a.url));
     } catch (error) {
       console.error("Could not update bookmark", error);
     }
@@ -48,7 +46,7 @@ export default function NewsSection({ data }: NewsProps) {
 
   const renderItem: ListRenderItem<Article> = ({ item }) => {
     const isSaved = savedUrls.includes(item.url);
-
+    
     return (
       <Pressable
         className="mb-4 flex-row gap-3 px-4"
@@ -85,7 +83,7 @@ export default function NewsSection({ data }: NewsProps) {
       </Pressable>
     );
   };
-
+  
   return (
     <View className="dark:bg-neutral-900">
       <FlatList
