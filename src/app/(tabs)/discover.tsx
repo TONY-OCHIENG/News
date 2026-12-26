@@ -1,4 +1,6 @@
 import CategoryCard from "@/components/CategoryCard"
+import Loading from "@/components/Loading"
+import NewsSection from "@/components/NewsSection"
 import { fetchDiscoverNews } from "@/lib/Api_call"
 import { categories } from "@/lib/category"
 import { Ionicons } from "@expo/vector-icons"
@@ -12,7 +14,6 @@ import { SafeAreaView } from "react-native-safe-area-context"
 export default function Discover (){
     const { colorScheme, toggleColorScheme } = useColorScheme()
     const [activeCategory, setActiveCategory] = useState<string>("Business"); // 1 = Business
-
     //Tanstack query for fetching news
     const { data,isLoading: isDiscoverNewsLoading, error } = useQuery({
         queryKey: ["discoverNews",activeCategory],
@@ -20,10 +21,6 @@ export default function Discover (){
     })
 
     const discoverNews = data?.articles ?? [];
-   
-    useEffect(() => {
-
-    },[activeCategory])
 
     const handleCategoryChange = (category: string) => {
         setActiveCategory(category);
@@ -58,6 +55,14 @@ export default function Discover (){
                     handleCategoryChange = {handleCategoryChange}
                     />
                 </View>
+                {/* Discover section */}
+                {
+                    isDiscoverNewsLoading ? (
+                        <Loading/>
+                    ) : (
+                        <NewsSection label="Discover" data={discoverNews}/>
+                    )
+                }
             </View>
         </SafeAreaView>
     )
